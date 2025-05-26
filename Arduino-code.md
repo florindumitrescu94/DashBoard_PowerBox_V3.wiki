@@ -15,11 +15,11 @@ There are some functions that I feel I need to explain the way they funciton. Wh
 
 ### PWM automation function 
 
-This function runs in a loop whenever the PWM_AUTO value is set to 1 and sets the values of the PWM output based on the difference between the ambiental temperature and the calculated dew point temperature 
+This function runs in a loop whenever the PWM_AUTO_A or PWM_AUTO_B value is set to 1 and sets the values of the PWM output based on the difference between the ambiental temperature and the calculated dew point temperature (the same code repeats for PWM_B.
 
-    void RUN_AUTO_PWM() {
+    void RUN_AUTO_PWM_A() {
 
-     if (PWM_AUTO == 1)
+     if (PWM_AUTO_A == 1)
 
     {   
 
@@ -31,7 +31,7 @@ This function runs in a loop whenever the PWM_AUTO value is set to 1 and sets th
 
     {
 
-      int pwm_val = (10-delta_t) * level;
+      int pwm_val = (10-delta_t) * level_a;
 
       if (pwm_val >=100)
 
@@ -43,8 +43,6 @@ This function runs in a loop whenever the PWM_AUTO value is set to 1 and sets th
 
      SET_PWM_POWER(1,pwm_val);
 
-     SET_PWM_POWER(2,pwm_val);
-
     }
 
     else 
@@ -53,7 +51,6 @@ This function runs in a loop whenever the PWM_AUTO value is set to 1 and sets th
 
       SET_PWM_POWER(1,0);
 
-      SET_PWM_POWER(2,0);
 
     }
 
@@ -61,7 +58,7 @@ This function runs in a loop whenever the PWM_AUTO value is set to 1 and sets th
 
     }
 
-You can see here that we have a "level" constant that determines the aggressivity of the automation. It is, by default, set to 15, which corresponds to the "Mid" level inside the Control Center app.
+The "level_a" determines the aggressivity of the dew heater automation and can be set between Low, Mid and High.
 
      int level = 15; // equivalent to Mid in Control Center app, decrease number to lower agresivity, increase to raise (10 is low, 15 is mid, 20 is High). this determines how fast the power reaches 100% from the moment TEMP-Dew Point gets lower than 10 degrees. 
 
