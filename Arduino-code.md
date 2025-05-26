@@ -60,9 +60,6 @@ This function runs in a loop whenever the PWM_AUTO_A or PWM_AUTO_B value is set 
 
 The "level_a" determines the aggressivity of the dew heater automation and can be set between Low, Mid and High.
 
-     int level = 15; // equivalent to Mid in Control Center app, decrease number to lower agresivity, increase to raise (10 is low, 15 is mid, 20 is High). this determines how fast the power reaches 100% from the moment TEMP-Dew Point gets lower than 10 degrees. 
-
-
 
 ### Measuring voltage, current, power and total power consumption
 
