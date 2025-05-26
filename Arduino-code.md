@@ -60,6 +60,43 @@ This function runs in a loop whenever the PWM_AUTO_A or PWM_AUTO_B value is set 
 
 The "level_a" determines the aggressivity of the dew heater automation and can be set between Low, Mid and High.
 
+The aggressivity levels function as a multiplier for the calculation. 
+
+Temperature difference = Temperature - Dew point;
+    if (Temperature difference <= 10)
+    {
+      PWM Value = (10-Temperature difference) * aggressivity level
+    }
+
+The PWM Automation only kicks in when the difference between the ambiental temperature and the dew point temperature is lower than 10 (when the relative humidity is greater than 50%). The aggressivity level determines how fast the PWM value reaches 100%.
+
+Example:
+
+Temperature = 25 degrees
+
+
+Dew point = 19 degrees
+
+The temperature difference = 6 degrees
+
+The value sent to the PWM is now (10-6)=4 * aggresivity level. 
+
+The modifiers are as follows: 
+
+Low = 10 
+Mid = 15 
+High = 20
+
+So, for each of these three, the PWM value will be set as shown below:
+
+40% for Low
+
+60% for Mid
+
+80% for High
+
+As we can see, the PWM will reach 100% at 0 degrees (Ambiental - Dew point) difference for Low, at around 3 degrees for Mid and 5 degrees for High.
+
 
 ### Measuring voltage, current, power and total power consumption
 
