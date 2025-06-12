@@ -15,7 +15,8 @@ For this project, you will need the following parts:
  -4 x 100 ohms resistors
  -6 x 1k ohms resistor      
  -1 x 1nF capacitor   
- -6 x 100nF capacitors    
+ -6 x 100nF capacitors   
+ -1 x 47uF capacitor (6.3mm dia through hole) 
  -1 x ACS712 20A/30A IC 
  -2 x 817C through-hole Optocouplers  
  -6 x PCB mounted DC Jacks    
