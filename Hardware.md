@@ -102,8 +102,8 @@ Now that we have created (or odered online) the PCB, we are ready to assemble th
 Start with Arduino Nano board, then install the DC Jacks, then the 2.5A fuses. We will need to enlarge the holes for the 15A fuse, since they are thicker than 0.8mm. Use a 1.2 or 1.5mm drill bit to enlarge the holes, then bend the pins of the fuse so that it can lay flat and clear the Arduino board. Some component yoga will be required to acheive this, but it is necessary to keep the size of the box as small as possible.    
 Then, solder your SMD components. Use plenty of flux to avoid solder bridges between tracks and pads. You can use a hot air soldering station, but you can manage to do it with just a regular soldering iron with a fine tip. Clean up the remaining flux with isopropyl alchohol and q tips.
 
-**IMPORTANT!: INSTALL THE 47uF capacitor between the RST and GND pins of your Arduino, otherwise, it will time out on connection.
-WHEN WRITING NEW FIRMWARE: When the IDE Switches from Compiling Sketch to Uploading, press the Reset switch on your Arduino. If it fails, try again. Timing needs to be right.**
+# _**IMPORTANT!: INSTALL THE 47uF capacitor between the RST and GND pins of your Arduino, otherwise, it will time out on connection._
+# _WHEN WRITING NEW FIRMWARE: When the IDE Switches from Compiling Sketch to Uploading, press the Reset switch on your Arduino. If it fails, try again. Timing needs to be right.**_
 
 Install the 2.5A fuses for the PWM outputs and your choice of fuses in the 5A/JMP slot beside each DC Output. 2.5A could work fine, but 5A should be more fitting for any device. Install a big fuse after the input DC jack (15A, maybe even 20A). The MOSFET transistors are capable of handling up to 40A, much, much more than your regular astro setup would use.
 
