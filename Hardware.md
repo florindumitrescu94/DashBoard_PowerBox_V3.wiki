@@ -32,6 +32,7 @@ For this project, you will need the following parts:
  -6 x 5A PPTC resettable fuse     
  -5 x 0805 red SMD LEDs  
  -some leads or wires to act as jumpers.
+ -OPTIONAL: LM7509 to keep the Arduino on if USB is disconnected.
 
 All resistors are SMD 0805 footprint.      
 100nF caps are SMD 0805/1206 footprint.    
@@ -108,6 +109,8 @@ Then, solder your SMD components. Use plenty of flux to avoid solder bridges bet
 Install the 2.5A fuses for the PWM outputs and your choice of fuses in the 5A/JMP slot beside each DC Output. 2.5A could work fine, but 5A should be more fitting for any device. Install a big fuse after the input DC jack (15A, maybe even 20A). The MOSFET transistors are capable of handling up to 40A, much, much more than your regular astro setup would use.
 
 The wiring to the remaining components needs to be done as in the picture below, _**except the R2 and R1 resistors.**_
+
+**If you want the Arduino to stay on when the USB cable is disconnected, install a LM7509 voltage regulator to power the VIN from the DC In voltage.**
 
 ![image](https://github.com/user-attachments/assets/1d971927-b909-4027-a41d-4dae98f36b47)
 
